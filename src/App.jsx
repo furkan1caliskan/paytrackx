@@ -5211,21 +5211,11 @@ export default function App() {
 
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(() => setToast(null), 3600);
+    const t = setTimeout(() => setToast(null), 3500);
     return () => clearTimeout(t);
   }, [toast]);
 
-  // Eski test verilerini temizle
-  useEffect(() => {
-    try {
-      localStorage.removeItem('paytrack_accounts_registry_v2');
-      localStorage.removeItem('paytrack_active_session_v2');
-    } catch {
-      // ignore
-    }
-  }, []);
-
-  // Poppins font yükleyici
+  // Poppins font ve Tailwind CSS otomatik yükleyici (Vercel / harici ortam uyumluluğu)
   useEffect(() => {
     document.title = 'PayTrackX';
     if (!document.getElementById('paytrack-poppins-font')) {
@@ -5233,8 +5223,16 @@ export default function App() {
       link.id = 'paytrack-poppins-font';
       link.rel = 'stylesheet';
       link.href =
-        'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap';
+        'https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap';
       document.head.appendChild(link);
+    }
+
+    // Tailwind CSS CDN'ini koşulsuz olarak ekle (Vercel/Vite projelerinde Tailwind kurulu değilse stilleri anında aktif eder)
+    if (!document.getElementById('paytrack-tailwind-cdn')) {
+      const script = document.createElement('script');
+      script.id = 'paytrack-tailwind-cdn';
+      script.src = 'https://cdn.tailwindcss.com';
+      document.head.appendChild(script);
     }
   }, []);
 
