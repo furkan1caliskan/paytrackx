@@ -5408,7 +5408,7 @@ export default function App() {
       }`}
     >
       <aside
-        className={`w-full lg:w-68 shrink-0 border-b lg:border-b-0 lg:border-r p-4 flex flex-col justify-between gap-4 ${
+        className={`w-full lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r p-4 flex flex-col justify-between gap-4 ${
           darkMode ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'
         }`}
       >
